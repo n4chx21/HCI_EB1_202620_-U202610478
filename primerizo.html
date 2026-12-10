@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATAM Conecta | Viajero Primerizo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">LATAM Conecta <span>UX/UI</span></div>
+    <nav class="nav-segments" aria-label="Navegación entre segmentos">
+      <a href="index.html" class="nav-link">1. Viajero Frecuente</a>
+      <a href="familia.html" class="nav-link">2. Familia y Grupos</a>
+      <a href="primerizo.html" class="nav-link active">3. Viajero Primerizo</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="segment-header">
+      <h1>Guía Paso a Paso de Mi Primer Viaje Internacional</h1>
+      <span class="segment-badge">Segmento 3: Viajeros primerizos y estudiantes internacionales</span>
+    </div>
+
+    <div class="grid-2">
+      <!-- Funcionalidad 1 y 3: Asistente Oficial de Requisitos y Priorización Temporal -->
+      <section class="card card-highlight">
+        <div class="card-title">
+          <span>Requisitos Oficiales Verificados</span>
+          <span class="badge-urgent">Ruta: Lima → Madrid</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          Información oficial sincronizada con migraciones (sin depender de redes sociales):
+        </p>
+
+        <div class="progress-track" aria-label="Progreso de preparación">
+          <div id="barra-progreso-viaje" class="progress-fill" style="width: 66%;"></div>
+        </div>
+        <p id="texto-progreso" style="font-size: 0.85rem; font-weight: 700; color: var(--brand-secondary-30); margin-bottom: 0.8rem;">
+          Progreso de preparación: 2 de 3 requisitos listos (66%)
+        </p>
+
+        <div class="checklist-item">
+          <div>
+            <span class="badge-ok">Completado</span>
+            <strong style="display:block; margin-top:0.25rem;">Pasaporte Biométrico Vigente</strong>
+            <small>Vigencia mínima de 6 meses verificada.</small>
+          </div>
+          <input type="checkbox" checked onchange="actualizarProgresoPrimerizo()" aria-label="Pasaporte listo" />
+        </div>
+
+        <div class="checklist-item">
+          <div>
+            <span class="badge-ok">Completado</span>
+            <strong style="display:block; margin-top:0.25rem;">Carta de Admisión / Reserva de Alojamiento</strong>
+            <small>Documento listo para presentar en migración.</small>
+          </div>
+          <input type="checkbox" checked onchange="actualizarProgresoPrimerizo()" aria-label="Carta de admisión lista" />
+        </div>
+
+        <div class="checklist-item">
+          <div>
+            <span class="badge-urgent">Urgente · Hoy</span>
+            <strong style="display:block; margin-top:0.25rem;">Completar Check-in y Declaración Jurada</strong>
+            <small>Disponible desde 24 h antes de salir al aeropuerto.</small>
+          </div>
+          <input type="checkbox" onchange="actualizarProgresoPrimerizo()" aria-label="Check-in listo" />
+        </div>
+
+        <!-- Privacidad y Control de Datos -->
+        <div style="margin-top: 0.9rem; padding: 0.75rem; background: var(--bg-dominant-60); border-radius: 8px; font-size: 0.85rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" checked />
+            <span><strong>Privacidad protegida:</strong> Encriptar mis documentos (AES-256) y eliminarlos al finalizar el viaje.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Funcionalidad 2 + Interfaz Emergente (P3): Guía Aeroportuaria + Navegación AR -->
+      <section class="card card-ai">
+        <div class="card-title">
+          <span>Asistente Multimodal en Aeropuerto</span>
+          <span class="badge-ai">Interfaz Emergente · AR + Voz</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          Alterna entre la vista de cámara con Realidad Aumentada (AR) o la guía textual paso a paso según tu comodidad:
+        </p>
+
+        <div class="btn-group">
+          <button class="btn btn-accent" onclick="alternarModoAR('ar')">Activar Guía Cámara AR</button>
+          <button class="btn btn-outline" onclick="alternarModoAR('texto')">Modo Lectura Paso a Paso</button>
+        </div>
+
+        <!-- Vista Simulada de Realidad Aumentada -->
+        <div id="vista-ar" class="ar-viewport">
+          <div class="ar-arrow">⬆ 45 m</div>
+          <strong>Control de Seguridad → Puerta B14</strong>
+          <p style="font-size: 0.85rem; color: #CBD5E1; margin-top: 0.35rem;">
+            Tiempo estimado caminando: 4 minutos · Ten tu pasaporte y tarjeta de embarque a la mano.
+          </p>
+        </div>
+
+        <!-- Vista Textual Alternativa (Control del usuario) -->
+        <div id="vista-texto" style="display: none; margin-top: 0.85rem; background: #FFFFFF; padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <ol style="padding-left: 1.2rem; font-size: 0.9rem;">
+            <li><strong>Paso 1 (3h antes):</strong> Entrega tu maleta en el módulo LATAM.</li>
+            <li><strong>Paso 2 (2h antes):</strong> Pasa el control de seguridad (retira laptop y líquidos).</li>
+            <li><strong>Paso 3 (1.5h antes):</strong> Control migratorio con pasaporte y boleto.</li>
+            <li><strong>Paso 4 (45m antes):</strong> Espera en Puerta B14.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-hci">
+      LATAM Conecta · Principios IHC: Divulgación progresiva, Reconocimiento antes que recuerdo, Diseño inclusivo y Control de privacidad.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

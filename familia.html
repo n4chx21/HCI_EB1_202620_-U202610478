@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATAM Conecta | Familia y Grupos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">LATAM Conecta <span>UX/UI</span></div>
+    <nav class="nav-segments" aria-label="Navegación entre segmentos">
+      <a href="index.html" class="nav-link">1. Viajero Frecuente</a>
+      <a href="familia.html" class="nav-link active">2. Familia y Grupos</a>
+      <a href="primerizo.html" class="nav-link">3. Viajero Primerizo</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="segment-header">
+      <h1>Planificador Familiar Transparente (Zero-Surprise)</h1>
+      <span class="segment-badge">Segmento 2: Padres de familia y planificadores grupales</span>
+    </div>
+
+    <!-- Funcionalidad IA (P3): Asistente Conversacional de Planificación Grupal -->
+    <section class="card card-ai" style="margin-bottom: 1.25rem;">
+      <div class="card-title">
+        <span>Asistente Inteligente de Cotización Grupal</span>
+        <span class="badge-ai">IA Generativa · Resumen Editable</span>
+      </div>
+      <p style="font-size: 0.92rem; color: var(--text-secondary);">
+        Describe lo que necesita tu familia en lenguaje natural y revisa el desglose editable antes de pagar:
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem;">
+        <input type="text" id="prompt-familia" value="Familia de 4 (2 adultos, 2 niños) con 2 maletas de bodega y asientos juntos" aria-label="Solicitud familiar" />
+        <button class="btn btn-secondary" onclick="aplicarCotizacionIA()">Aplicar Sugerencia IA</button>
+      </div>
+      <div id="feedback-ia-familia" class="feedback-box"></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Funcionalidad 1 y 2: Calculadora de Tarifa Real y Comparador Visual -->
+      <section class="card card-highlight">
+        <div class="card-title">
+          <span>Calculadora de Tarifa Real por Integrante</span>
+          <span class="badge-ok">Incluye Cambios Flexibles</span>
+        </div>
+
+        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.6rem;">
+          <strong>Tarifa Plus Familiar:</strong> Incluye mochila + equipaje de mano + cambios sin penalidad antes del vuelo.
+        </p>
+
+        <div id="lista-familia">
+          <div class="family-row">
+            <div><strong>Adulto 1 (Titular)</strong><br><small>Boleto base: $180</small></div>
+            <div class="stepper">
+              <small>Maletas 23kg:</small>
+              <button type="button" onclick="cambiarMaleta(0, -1)" aria-label="Quitar maleta adulto 1">-</button>
+              <span id="maleta-0">1</span>
+              <button type="button" onclick="cambiarMaleta(0, 1)" aria-label="Agregar maleta adulto 1">+</button>
+            </div>
+          </div>
+
+          <div class="family-row">
+            <div><strong>Adulto 2</strong><br><small>Boleto base: $180</small></div>
+            <div class="stepper">
+              <small>Maletas 23kg:</small>
+              <button type="button" onclick="cambiarMaleta(1, -1)" aria-label="Quitar maleta adulto 2">-</button>
+              <span id="maleta-1">1</span>
+              <button type="button" onclick="cambiarMaleta(1, 1)" aria-label="Agregar maleta adulto 2">+</button>
+            </div>
+          </div>
+
+          <div class="family-row">
+            <div><strong>Niño 1 (8 años)</strong><br><small>Boleto base: $140</small></div>
+            <div class="stepper">
+              <small>Maletas 23kg:</small>
+              <button type="button" onclick="cambiarMaleta(2, -1)" aria-label="Quitar maleta niño 1">-</button>
+              <span id="maleta-2">0</span>
+              <button type="button" onclick="cambiarMaleta(2, 1)" aria-label="Agregar maleta niño 1">+</button>
+            </div>
+          </div>
+
+          <div class="family-row">
+            <div><strong>Niño 2 (5 años)</strong><br><small>Boleto base: $140</small></div>
+            <div class="stepper">
+              <small>Maletas 23kg:</small>
+              <button type="button" onclick="cambiarMaleta(3, -1)" aria-label="Quitar maleta niño 2">-</button>
+              <span id="maleta-3">0</span>
+              <button type="button" onclick="cambiarMaleta(3, 1)" aria-label="Agregar maleta niño 2">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="total-bar">
+          <span>Costo Total Final (Impuestos incl.):</span>
+          <span id="total-familiar">$720 USD</span>
+        </div>
+
+        <!-- Prevención de errores: Bloqueo anti-doble clic -->
+        <div class="btn-group">
+          <button id="btn-pagar-familia" class="btn btn-accent" style="width: 100%;" onclick="procesarPagoSeguro()">
+            Confirmar Compra Segura ($720 USD)
+          </button>
+        </div>
+        <div id="feedback-pago" class="feedback-box"></div>
+      </section>
+
+      <!-- Funcionalidad 3: Selección Sincronizada de Asientos Grupales (Mapeo Natural) -->
+      <section class="card card-highlight">
+        <div class="card-title">
+          <span>Asientos Contiguos Garantizados</span>
+          <span class="badge-ok">4 Asientos Juntos</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          Haz clic en una fila disponible para reubicar a los 4 integrantes juntos (Mapeo natural de cabina):
+        </p>
+
+        <div class="cabin-grid" role="group" aria-label="Mapa de asientos de cabina">
+          <div class="seat occupied" title="Ocupado">11A</div>
+          <div class="seat occupied" title="Ocupado">11B</div>
+          <div class="seat occupied" title="Ocupado">11C</div>
+          <div class="seat occupied" title="Ocupado">11D</div>
+
+          <div class="seat selected" onclick="seleccionarFila(12)">12A</div>
+          <div class="seat selected" onclick="seleccionarFila(12)">12B</div>
+          <div class="seat selected" onclick="seleccionarFila(12)">12C</div>
+          <div class="seat selected" onclick="seleccionarFila(12)">12D</div>
+
+          <div class="seat available" onclick="seleccionarFila(14)">14A</div>
+          <div class="seat available" onclick="seleccionarFila(14)">14B</div>
+          <div class="seat available" onclick="seleccionarFila(14)">14C</div>
+          <div class="seat available" onclick="seleccionarFila(14)">14D</div>
+        </div>
+
+        <p id="estado-asientos" style="text-align: center; font-weight: 600; color: var(--brand-secondary-30); margin-top: 0.75rem;">
+          Selección actual: Fila 12 completa (12A, 12B, 12C, 12D) · Sin cargo extra
+        </p>
+      </section>
+    </div>
+
+    <footer class="footer-hci">
+      LATAM Conecta · Principios IHC: Visibilidad del estado del sistema, Prevención de errores (anti-doble clic), Mapeo natural y Correspondencia con el mundo real.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+/* =========================================================
+   SISTEMA DE DISEÑO LATAM CONECTA - REGLA DE COLOR 60-30-10
+   ========================================================= */
+:root {
+  /* 60% Color Dominante: Fondos limpios y superficies de alta legibilidad */
+  --bg-dominant-60: #F5F7FA;
+  --surface-dominant-60: #FFFFFF;
+
+  /* 30% Color Secundario: Identidad institucional, navegación y estructura */
+  --brand-secondary-30: #1B0088;
+  --brand-secondary-light: #EDE9FE;
+
+  /* 10% Color de Acento: Llamadas a la acción, alertas urgentes y badges de IA */
+  --accent-10: #E8114B;
+  --accent-10-hover: #C40D3E;
+
+  /* Neutros y estados semánticos (Contraste WCAG AA/AAA) */
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --border-color: #D1D5DB;
+  --success-bg: #ECFDF5;
+  --success-text: #065F46;
+  --warning-bg: #FFFBEB;
+  --warning-text: #92400E;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dominant-60);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/* Barra de Navegación Global (30% Secundario) */
+.topbar {
+  background-color: var(--brand-secondary-30);
+  color: #FFFFFF;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand span {
+  background-color: var(--accent-10);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: #E0E7FF;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-link.active {
+  background-color: var(--surface-dominant-60);
+  color: var(--brand-secondary-30);
+  border-color: var(--surface-dominant-60);
+}
+
+/* Contenedor Principal */
+.container {
+  max-width: 1120px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 3rem;
+}
+
+.segment-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.segment-header h1 {
+  font-size: 1.5rem;
+  color: var(--brand-secondary-30);
+}
+
+.segment-badge {
+  background-color: var(--brand-secondary-light);
+  color: var(--brand-secondary-30);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Grid y Tarjetas (60% Dominante) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--surface-dominant-60);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-highlight {
+  border-top: 4px solid var(--brand-secondary-30);
+}
+
+.card-ai {
+  border: 2px solid var(--brand-secondary-30);
+  background: linear-gradient(to bottom, #F8F7FF, #FFFFFF);
+}
+
+.card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-secondary-30);
+}
+
+/* Etiquetas de IA y Estados */
+.badge-ai {
+  background-color: var(--brand-secondary-30);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-urgent {
+  background-color: var(--accent-10);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.badge-ok {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+/* Botones (Áreas táctiles >= 48px - Diseño Inclusivo) */
+.btn {
+  min-height: 46px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn-accent {
+  background-color: var(--accent-10);
+  color: #FFFFFF;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-10-hover);
+}
+
+.btn-accent:disabled {
+  background-color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--brand-secondary-30);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: var(--brand-secondary-30);
+  border: 1.5px solid var(--brand-secondary-30);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+/* Componentes específicos */
+.flight-banner {
+  background-color: var(--brand-secondary-30);
+  color: #FFFFFF;
+  padding: 1rem;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.flight-route {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  text-align: center;
+  margin: 0.8rem 0;
+}
+
+.kpi-box {
+  background-color: var(--bg-dominant-60);
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.kpi-box strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--brand-secondary-30);
+}
+
+.feedback-box {
+  margin-top: 0.9rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: none;
+}
+
+/* Tabla de desglose familiar */
+.family-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-color);
+  gap: 0.5rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepper button {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid var(--brand-secondary-30);
+  background: #FFFFFF;
+  color: var(--brand-secondary-30);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.total-bar {
+  background-color: var(--brand-secondary-30);
+  color: #FFFFFF;
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Mapa de cabina */
+.cabin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  max-width: 280px;
+  margin: 0.8rem auto;
+}
+
+.seat {
+  padding: 0.5rem;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.seat.occupied {
+  background-color: #E5E7EB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.seat.selected {
+  background-color: var(--accent-10);
+  color: #FFFFFF;
+  border-color: var(--accent-10);
+}
+
+.seat.available {
+  background-color: #FFFFFF;
+  color: var(--brand-secondary-30);
+}
+
+/* Checklist y Simulador AR */
+.checklist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 0.6rem;
+  background-color: #FFFFFF;
+}
+
+.ar-viewport {
+  background: linear-gradient(135deg, #0F172A, #1E1B4B);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-align: center;
+  margin-top: 0.75rem;
+  border: 2px dashed #6366F1;
+}
+
+.ar-arrow {
+  font-size: 2.2rem;
+  color: #38BDF8;
+  margin-bottom: 0.4rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: #E5E7EB;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.6rem 0 1rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--accent-10);
+  transition: width 0.3s ease;
+}
+
+input[type="text"], select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.footer-hci {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}

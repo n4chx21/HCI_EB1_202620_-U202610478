@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATAM Conecta | Viajero Frecuente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">LATAM Conecta <span>UX/UI</span></div>
+    <nav class="nav-segments" aria-label="Navegación entre segmentos">
+      <a href="index.html" class="nav-link active">1. Viajero Frecuente</a>
+      <a href="familia.html" class="nav-link">2. Familia y Grupos</a>
+      <a href="primerizo.html" class="nav-link">3. Viajero Primerizo</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="segment-header">
+      <h1>Centro de Mando Ejecutivo</h1>
+      <span class="segment-badge">Segmento 1: Viajero frecuente por motivos laborales</span>
+    </div>
+
+    <!-- Funcionalidad 1: Centro de Mando Unificado + Ley de Hick (3 acciones) -->
+    <section class="card card-highlight" aria-labelledby="titulo-vuelo">
+      <div class="card-title">
+        <span id="titulo-vuelo">Vuelo Activo · Gestión Rápida</span>
+        <span class="badge-ok">Modo Offline Activo</span>
+      </div>
+
+      <div class="flight-banner">
+        <div>
+          <small>VUELO LA 2410 · EJECUTIVA</small>
+          <div class="flight-route">LIM (Lima) → SCL (Santiago)</div>
+          <small>Salida: 14:30 · Puerta B14 · Grupo 1</small>
+        </div>
+        <div>
+          <span class="badge-urgent">Embarque en 45 min</span>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-accent" onclick="mostrarPaseOffline()">Ver Tarjeta de Embarque Offline</button>
+        <button class="btn btn-secondary" onclick="confirmarCheckinRapido()">Check-in en 1 Toque</button>
+        <button class="btn btn-outline" onclick="enfocarReprogramacion()">Gestionar Cambio</button>
+      </div>
+
+      <div id="feedback-ejecutivo" class="feedback-box"></div>
+    </section>
+
+    <div class="grid-2" style="margin-top: 1.25rem;">
+      <!-- Funcionalidad 2 + IA (P3): Copiloto Predictivo con Human-in-the-Loop -->
+      <section class="card card-ai" id="panel-ia-ejecutivo">
+        <div class="card-title">
+          <span>Copiloto Predictivo de Contingencias</span>
+          <span class="badge-ai">IA Predictiva · Control Humano</span>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--text-secondary);">
+          <strong>Aviso transparente:</strong> Se detecta congestión aérea en origen (demora estimada: +35 min). La IA sugiere una alternativa sin costo adicional para asegurar tu conexión:
+        </p>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 8px; padding: 0.85rem; margin-top: 0.8rem;">
+          <label for="opcion-vuelo-ia" style="font-weight: 600; font-size: 0.9rem;">Vista previa editable (Sugerido por IA):</label>
+          <select id="opcion-vuelo-ia">
+            <option value="LA 2412 (15:00) - Asiento 2A Ventana (Misma clase)">LA 2412 · Salida 15:00 · Asiento 2A (Recomendado IA)</option>
+            <option value="LA 2418 (16:15) - Asiento 3C Pasillo (Misma clase)">LA 2418 · Salida 16:15 · Asiento 3C</option>
+          </select>
+
+          <div class="btn-group">
+            <button class="btn btn-accent" onclick="aprobarCambioIA()">Confirmar Cambio Sugerido</button>
+            <button class="btn btn-outline" onclick="rechazarCambioIA()">Conservar Vuelo Actual</button>
+          </div>
+        </div>
+        <div id="feedback-ia-vuelo" class="feedback-box"></div>
+      </section>
+
+      <!-- Funcionalidad 3: Panel Transparente de Fidelización LATAM Pass -->
+      <section class="card card-highlight">
+        <div class="card-title">
+          <span>Panel Transparente LATAM Pass</span>
+          <span class="badge-ok">Socio Black</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <small>Millas Disponibles</small>
+            <strong id="saldo-millas">48,500</strong>
+          </div>
+          <div class="kpi-box">
+            <small>Salón VIP</small>
+            <strong>Incluido</strong>
+          </div>
+          <div class="kpi-box">
+            <small>Equipaje Extra</small>
+            <strong>+1 Maleta 23kg</strong>
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+          <strong>Equivalencia directa:</strong> Tus millas cubren un vuelo ida y vuelta Lima – Cusco (12,000 millas) o Upgrade de cabina.
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="canjearUpgrade()">Canjear Upgrade (10,000 millas)</button>
+        </div>
+        <div id="feedback-millas" class="feedback-box"></div>
+      </section>
+    </div>
+
+    <footer class="footer-hci">
+      LATAM Conecta · Regla 60-30-10 · Principios IHC: Divulgación progresiva, Ley de Hick, Human-in-the-Loop y Prevención de errores.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
